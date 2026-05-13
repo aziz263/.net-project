@@ -1,0 +1,6 @@
+@model CarteBancaire
+@{
+    ViewData["Title"] = "Details carte";
+}
+<div class="page-head"><div><h2 class="page-title">@Model.NumeroCarte</h2><p class="page-subtitle">Fiche carte bancaire</p></div><div class="d-flex gap-2"><a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-accent">Modifier</a><a asp-action="Index" class="btn btn-ghost">Retour</a></div></div>
+<div class="detail-card"><dl class="detail-list"><div class="detail-row"><dt>Expiration</dt><dd>@Model.DateExpiration.ToShortDateString()</dd></div><div class="detail-row"><dt>Etat</dt><dd>@(Model.Active ? "Active" : "Inactive")</dd></div><div class="detail-row"><dt>Compte</dt><dd>@Model.CompteBancaire?.NumeroCompte</dd></div></dl></div>

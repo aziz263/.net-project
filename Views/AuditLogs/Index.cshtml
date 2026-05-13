@@ -1,0 +1,8 @@
+@model IEnumerable<AuditLog>
+@{
+    ViewData["Title"] = "Audit";
+}
+<div class="page-head"><div><h2 class="page-title">Journal audit</h2><p class="page-subtitle">Trace des actions sensibles et evenements systeme.</p></div><a class="btn btn-accent" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Ajouter</a></div>
+<div class="data-card"><div class="data-card-header"><strong>Evenements d'audit</strong><span class="badge-soft">@Model.Count() elements</span></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Action</th><th>Utilisateur</th><th>Details</th><th class="text-end">Actions</th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.DateAction.ToLocalTime().ToString("g")</td><td><span class="badge-soft badge-warning">@x.Action</span></td><td class="fw-bold">@x.Utilisateur</td><td>@x.Details</td><td><div class="actions"><a class="btn btn-sm btn-ghost" asp-action="Edit" asp-route-id="@x.Id"><i class="bi bi-pencil"></i></a><a class="btn btn-sm btn-ghost" asp-action="Details" asp-route-id="@x.Id"><i class="bi bi-eye"></i></a><a class="btn btn-sm btn-soft-danger" asp-action="Delete" asp-route-id="@x.Id"><i class="bi bi-trash"></i></a></div></td></tr>}
+</tbody></table></div></div>

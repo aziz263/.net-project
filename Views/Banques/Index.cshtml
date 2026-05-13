@@ -1,0 +1,8 @@
+@model IEnumerable<Banque>
+@{
+    ViewData["Title"] = "Banques";
+}
+<div class="page-head"><div><h2 class="page-title">Banques</h2><p class="page-subtitle">Referentiel des etablissements bancaires.</p></div><a class="btn btn-accent" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Ajouter</a></div>
+<div class="data-card"><div class="data-card-header"><strong>Liste des banques</strong><span class="badge-soft">@Model.Count() elements</span></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Code</th><th>Nom</th><th>Email</th><th>Ville</th><th class="text-end">Actions</th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td><span class="code-pill">@x.Code</span></td><td class="fw-bold">@x.Nom</td><td>@x.Email</td><td>@x.Ville</td><td><div class="actions"><a class="btn btn-sm btn-ghost" asp-action="Edit" asp-route-id="@x.Id"><i class="bi bi-pencil"></i></a><a class="btn btn-sm btn-ghost" asp-action="Details" asp-route-id="@x.Id"><i class="bi bi-eye"></i></a><a class="btn btn-sm btn-soft-danger" asp-action="Delete" asp-route-id="@x.Id"><i class="bi bi-trash"></i></a></div></td></tr>}
+</tbody></table></div></div>

@@ -1,0 +1,7 @@
+@model AuditLog
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="Action" class="form-label"></label><input asp-for="Action" class="form-control"/><span asp-validation-for="Action" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Utilisateur" class="form-label"></label><input asp-for="Utilisateur" class="form-control"/><span asp-validation-for="Utilisateur" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="DateAction" class="form-label"></label><input asp-for="DateAction" type="datetime-local" class="form-control"/><span asp-validation-for="DateAction" class="text-danger"></span></div>
+    <div class="col-12"><label asp-for="Details" class="form-label"></label><textarea asp-for="Details" class="form-control"></textarea><span asp-validation-for="Details" class="text-danger"></span></div>
+</div>

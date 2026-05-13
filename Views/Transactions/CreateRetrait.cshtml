@@ -1,0 +1,18 @@
+@model TransactionRetrait
+@{
+    ViewData["Title"] = "Nouveau retrait";
+}
+<div class="page-head"><div><h2 class="page-title">Nouveau retrait</h2><p class="page-subtitle">Enregistrer une operation de retrait DAB.</p></div><a asp-action="Index" class="btn btn-ghost">Retour</a></div>
+<form asp-action="CreateRetrait" method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="Date" class="form-label"></label><input asp-for="Date" type="datetime-local" class="form-control" /><span asp-validation-for="Date" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Libelle" class="form-label"></label><input asp-for="Libelle" class="form-control" /><span asp-validation-for="Libelle" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Montant" class="form-label"></label><input asp-for="Montant" class="form-control" /><span asp-validation-for="Montant" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="CompteBancaireId" class="form-label">Compte</label><select asp-for="CompteBancaireId" asp-items="ViewBag.Comptes" class="form-select"></select><span asp-validation-for="CompteBancaireId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="DabIdRef" class="form-label">DAB</label><select asp-for="DabIdRef" asp-items="ViewBag.Dabs" class="form-select"></select><span asp-validation-for="DabIdRef" class="text-danger"></span></div>
+        <div class="col-md-6 d-flex align-items-center"><div class="form-check mt-4"><input asp-for="AvecAgence" class="form-check-input" /><label asp-for="AvecAgence" class="form-check-label fw-bold"></label></div></div>
+    </div>
+    <div class="d-flex gap-2 mt-4"><button class="btn btn-accent" type="submit"><i class="bi bi-check2-circle me-2"></i>Enregistrer</button><a asp-action="Index" class="btn btn-ghost">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

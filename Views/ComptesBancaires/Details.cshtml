@@ -1,0 +1,6 @@
+@model CompteBancaire
+@{
+    ViewData["Title"] = "Details compte";
+}
+<div class="page-head"><div><h2 class="page-title">@Model.NumeroCompte</h2><p class="page-subtitle">Fiche compte bancaire</p></div><div class="d-flex gap-2"><a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-accent">Modifier</a><a asp-action="Index" class="btn btn-ghost">Retour</a></div></div>
+<div class="detail-card"><dl class="detail-list"><div class="detail-row"><dt>Proprietaire</dt><dd>@Model.Proprietaire</dd></div><div class="detail-row"><dt>Solde</dt><dd class="money">@Model.Solde.ToString("N2")</dd></div><div class="detail-row"><dt>Type</dt><dd>@Model.Type</dd></div><div class="detail-row"><dt>Banque</dt><dd>@Model.Banque?.Nom</dd></div></dl></div>

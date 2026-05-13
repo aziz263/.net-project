@@ -1,0 +1,13 @@
+@model IEnumerable<CarteBancaire>
+@{
+    ViewData["Title"] = "Cartes";
+}
+<div class="page-head"><div><h2 class="page-title">Cartes bancaires</h2><p class="page-subtitle">Cartes associees aux comptes clients.</p></div><a class="btn btn-accent" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Ajouter</a></div>
+<div class="data-card"><div class="data-card-header"><strong>Liste des cartes</strong><span class="badge-soft">@Model.Count() elements</span></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Numero</th><th>Expiration</th><th>Etat</th><th>Compte</th><th class="text-end">Actions</th></tr></thead><tbody>
+@foreach(var x in Model)
+{
+    var statusClass = x.Active ? "badge-success" : "badge-danger";
+    var statusText = x.Active ? "Active" : "Inactive";
+    <tr><td><span class="code-pill">@x.NumeroCarte</span></td><td>@x.DateExpiration.ToShortDateString()</td><td><span class="badge-soft @statusClass">@statusText</span></td><td>@x.CompteBancaire?.NumeroCompte</td><td><div class="actions"><a class="btn btn-sm btn-ghost" asp-action="Edit" asp-route-id="@x.Id"><i class="bi bi-pencil"></i></a><a class="btn btn-sm btn-ghost" asp-action="Details" asp-route-id="@x.Id"><i class="bi bi-eye"></i></a><a class="btn btn-sm btn-soft-danger" asp-action="Delete" asp-route-id="@x.Id"><i class="bi bi-trash"></i></a></div></td></tr>
+}
+</tbody></table></div></div>

@@ -1,0 +1,7 @@
+@model CarteBancaire
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="NumeroCarte" class="form-label"></label><input asp-for="NumeroCarte" class="form-control"/><span asp-validation-for="NumeroCarte" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="DateExpiration" class="form-label"></label><input asp-for="DateExpiration" type="date" class="form-control"/><span asp-validation-for="DateExpiration" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="CompteBancaireId" class="form-label">Compte</label><select asp-for="CompteBancaireId" asp-items="ViewBag.Comptes" class="form-select"></select><span asp-validation-for="CompteBancaireId" class="text-danger"></span></div>
+    <div class="col-md-6 d-flex align-items-center"><div class="form-check mt-4"><input asp-for="Active" class="form-check-input"/><label asp-for="Active" class="form-check-label fw-bold"></label></div></div>
+</div>

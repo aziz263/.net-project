@@ -1,0 +1,7 @@
+@model Banque
+@{
+    ViewData["Title"] = "Modifier banque";
+}
+<div class="page-head"><div><h2 class="page-title">Modifier banque</h2><p class="page-subtitle">Mettez a jour les informations de @Model.Nom.</p></div><a asp-action="Index" class="btn btn-ghost">Retour</a></div>
+<form asp-action="Edit" method="post" class="form-card"><input type="hidden" asp-for="Id"/><div asp-validation-summary="ModelOnly" class="text-danger"></div><partial name="_BanqueForm" model="Model"/><div class="d-flex gap-2 mt-4"><button class="btn btn-accent" type="submit">Enregistrer</button><a asp-action="Index" class="btn btn-ghost">Annuler</a></div></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,8 @@
+@model IEnumerable<CompteBancaire>
+@{
+    ViewData["Title"] = "Comptes";
+}
+<div class="page-head"><div><h2 class="page-title">Comptes bancaires</h2><p class="page-subtitle">Comptes clients et soldes associes.</p></div><a class="btn btn-accent" asp-action="Create"><i class="bi bi-plus-lg me-2"></i>Ajouter</a></div>
+<div class="data-card"><div class="data-card-header"><strong>Liste des comptes</strong><span class="badge-soft">@Model.Count() elements</span></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Numero</th><th>Proprietaire</th><th>Solde</th><th>Type</th><th>Banque</th><th class="text-end">Actions</th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td><span class="code-pill">@x.NumeroCompte</span></td><td class="fw-bold">@x.Proprietaire</td><td class="money">@x.Solde.ToString("N2")</td><td><span class="badge-soft">@x.Type</span></td><td>@x.Banque?.Nom</td><td><div class="actions"><a class="btn btn-sm btn-ghost" asp-action="Edit" asp-route-id="@x.Id"><i class="bi bi-pencil"></i></a><a class="btn btn-sm btn-ghost" asp-action="Details" asp-route-id="@x.Id"><i class="bi bi-eye"></i></a><a class="btn btn-sm btn-soft-danger" asp-action="Delete" asp-route-id="@x.Id"><i class="bi bi-trash"></i></a></div></td></tr>}
+</tbody></table></div></div>

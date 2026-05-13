@@ -1,0 +1,8 @@
+@model CompteBancaire
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="NumeroCompte" class="form-label"></label><input asp-for="NumeroCompte" class="form-control"/><span asp-validation-for="NumeroCompte" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Proprietaire" class="form-label"></label><input asp-for="Proprietaire" class="form-control"/><span asp-validation-for="Proprietaire" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Solde" class="form-label"></label><input asp-for="Solde" class="form-control"/><span asp-validation-for="Solde" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Type" class="form-label"></label><select asp-for="Type" asp-items="Html.GetEnumSelectList<TypeCompte>()" class="form-select"></select><span asp-validation-for="Type" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="BanqueId" class="form-label">Banque</label><select asp-for="BanqueId" asp-items="ViewBag.Banques" class="form-select"></select><span asp-validation-for="BanqueId" class="text-danger"></span></div>
+</div>

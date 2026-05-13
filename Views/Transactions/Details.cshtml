@@ -1,0 +1,32 @@
+@model Transaction
+@{
+    ViewData["Title"] = "Details transaction";
+    var isRetrait = Model is TransactionRetrait;
+    var typeClass = isRetrait ? "badge-warning" : "badge-success";
+}
+<div class="page-head">
+    <div>
+        <h2 class="page-title">@Model.Libelle</h2>
+        <p class="page-subtitle">Transaction #@Model.Id</p>
+    </div>
+    <a asp-action="Index" class="btn btn-ghost"><i class="bi bi-arrow-left me-2"></i>Retour</a>
+</div>
+<div class="detail-card">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+        <span class="badge-soft @typeClass">@(isRetrait ? "Retrait" : "Transfert")</span>
+        <div class="text-end"><div class="text-muted small fw-bold text-uppercase">Montant</div><div class="display-6 money">@Model.Montant.ToString("N2")</div></div>
+    </div>
+    <dl class="detail-list">
+        <div class="detail-row"><dt>Date</dt><dd>@Model.Date.ToString("f")</dd></div>
+        <div class="detail-row"><dt>Compte source</dt><dd>@Model.CompteBancaire?.NumeroCompte</dd></div>
+        <div class="detail-row"><dt>DAB</dt><dd>@Model.Dab?.DabId - @Model.Dab?.Localisation</dd></div>
+        @if (Model is TransactionRetrait retrait)
+        {
+            <div class="detail-row"><dt>Avec agence</dt><dd>@(retrait.AvecAgence ? "Oui" : "Non")</dd></div>
+        }
+        @if (Model is TransactionTransfert transfert)
+        {
+            <div class="detail-row"><dt>Compte destinataire</dt><dd>@transfert.NumeroCompteDestinataire</dd></div>
+        }
+    </dl>
+</div>

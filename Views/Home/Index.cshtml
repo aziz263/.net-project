@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Accueil";
+}
+<section class="hero-panel mb-4">
+    <span class="hero-kicker"><i class="bi bi-stars"></i> Console bancaire moderne</span>
+    <h2>Pilotez votre reseau DAB avec precision.</h2>
+    <p>Une interface premium pour superviser les transactions, les banques, les cartes et les comptes en temps reel.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-light btn-lg" asp-controller="Transactions" asp-action="Index"><i class="bi bi-arrow-left-right me-2"></i>Voir les transactions</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-ghost btn-lg" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer2 me-2"></i>Ouvrir le dashboard</a>
+        }
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon mb-3"><i class="bi bi-shield-lock"></i></div>
+            <h5 class="fw-bold">Securite Identity</h5>
+            <p class="text-muted mb-0">Authentification, roles Admin/User et acces controles dans une experience fluide.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon mb-3"><i class="bi bi-database-check"></i></div>
+            <h5 class="fw-bold">CRUD complet</h5>
+            <p class="text-muted mb-0">Gestion visuelle des banques, DAB, comptes, cartes et journaux d'audit.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+            <h5 class="fw-bold">Pilotage clair</h5>
+            <p class="text-muted mb-0">Indicateurs lisibles, tableaux propres et actions rapides pour administrateurs.</p>
+        </div>
+    </div>
+</div>

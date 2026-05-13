@@ -1,0 +1,7 @@
+@model AuditLog
+@{
+    ViewData["Title"] = "Modifier audit";
+}
+<div class="page-head"><div><h2 class="page-title">Modifier audit</h2><p class="page-subtitle">Mettre a jour l'evenement @Model.Action.</p></div><a asp-action="Index" class="btn btn-ghost">Retour</a></div>
+<form asp-action="Edit" method="post" class="form-card"><input type="hidden" asp-for="Id"/><div asp-validation-summary="ModelOnly" class="text-danger"></div><partial name="_AuditForm" model="Model"/><div class="d-flex gap-2 mt-4"><button class="btn btn-accent" type="submit">Enregistrer</button><a asp-action="Index" class="btn btn-ghost">Annuler</a></div></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

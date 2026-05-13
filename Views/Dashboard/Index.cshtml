@@ -1,0 +1,36 @@
+@model DashboardStatsViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="page-head">
+    <div>
+        <h2 class="page-title">Vue executif</h2>
+        <p class="page-subtitle">Indicateurs de performance et couverture du parc bancaire.</p>
+    </div>
+    <a class="btn btn-accent" asp-controller="Transactions" asp-action="Index"><i class="bi bi-arrow-left-right me-2"></i>Transactions</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-xl-3"><div class="stat-card"><div class="stat-icon mb-3"><i class="bi bi-building"></i></div><span class="stat-label">Banques</span><strong class="stat-value">@Model.NombreBanques</strong><span class="stat-meta">partenaires actifs</span></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card"><div class="stat-icon mb-3"><i class="bi bi-cpu"></i></div><span class="stat-label">DAB</span><strong class="stat-value">@Model.NombreDabs</strong><span class="stat-meta">terminaux suivis</span></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card"><div class="stat-icon mb-3"><i class="bi bi-wallet2"></i></div><span class="stat-label">Comptes</span><strong class="stat-value">@Model.NombreComptes</strong><span class="stat-meta">comptes clients</span></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card"><div class="stat-icon mb-3"><i class="bi bi-credit-card"></i></div><span class="stat-label">Cartes</span><strong class="stat-value">@Model.NombreCartes</strong><span class="stat-meta">cartes gerees</span></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card"><div class="stat-icon mb-3"><i class="bi bi-receipt"></i></div><span class="stat-label">Transactions</span><strong class="stat-value">@Model.NombreTransactions</strong><span class="stat-meta">operations totales</span></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card"><div class="stat-icon mb-3"><i class="bi bi-cash-stack"></i></div><span class="stat-label">Retraits</span><strong class="stat-value">@Model.NombreRetraits</strong><span class="stat-meta">sorties DAB</span></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card"><div class="stat-icon mb-3"><i class="bi bi-send"></i></div><span class="stat-label">Transferts</span><strong class="stat-value">@Model.NombreTransferts</strong><span class="stat-meta">flux internes</span></div></div>
+    <div class="col-md-6 col-xl-3"><div class="stat-card"><div class="stat-icon mb-3"><i class="bi bi-bank"></i></div><span class="stat-label">Montant total</span><strong class="stat-value">@Model.MontantTotalTransactions.ToString("N2")</strong><span class="stat-meta">MAD traites</span></div></div>
+</div>
+
+<div class="glass-card mt-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge-soft"><i class="bi bi-shield-check"></i> Tresorerie consolidee</span>
+            <h3 class="fw-bold mt-3 mb-2">Solde total des comptes</h3>
+            <p class="text-muted mb-0">Somme globale des comptes bancaires actuellement enregistres dans le systeme.</p>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+            <div class="display-5 fw-black money">@Model.SoldeTotal.ToString("N2")</div>
+            <div class="text-muted fw-semibold">MAD</div>
+        </div>
+    </div>
+</div>

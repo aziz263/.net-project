@@ -1,0 +1,6 @@
+@model AuditLog
+@{
+    ViewData["Title"] = "Details audit";
+}
+<div class="page-head"><div><h2 class="page-title">@Model.Action</h2><p class="page-subtitle">Evenement d'audit</p></div><div class="d-flex gap-2"><a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-accent">Modifier</a><a asp-action="Index" class="btn btn-ghost">Retour</a></div></div>
+<div class="detail-card"><dl class="detail-list"><div class="detail-row"><dt>Date</dt><dd>@Model.DateAction.ToLocalTime().ToString("f")</dd></div><div class="detail-row"><dt>Utilisateur</dt><dd>@Model.Utilisateur</dd></div><div class="detail-row"><dt>Details</dt><dd>@Model.Details</dd></div></dl></div>
